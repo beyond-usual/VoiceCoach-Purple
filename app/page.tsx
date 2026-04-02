@@ -5,7 +5,7 @@ import LandingPage from "./_landing_page/landing-page"
 export default function Home() {
   return (
     <div className="min-h-screen bg-background">
-      <Navbar isLoggedIn={false} />
+      <Navbar />
       <LandingPage />
       <Footer />
     </div>

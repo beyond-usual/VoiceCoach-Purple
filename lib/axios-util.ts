@@ -3,7 +3,7 @@ import { getAuthToken, removeAuthToken } from './auth-utils'
 
 // Create axios instance with base configuration
 const apiClient = axios.create({
-  baseURL: process.env.NEXT_PUBLIC_API_URL || 'https://voicecoachbackend.onrender.com/api',
+  baseURL: process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api',
   headers: {
     'Content-Type': 'application/json',
   },
@@ -131,7 +131,7 @@ export const protectedAPI = {
   // Get dashboard data
   getDashboardData: async () => {
     try {
-      const response = await apiClient.get('/user/dashboard')
+      const response = await apiClient.get('/dashboard')
       return { success: true, data: response.data }
     } catch (error: any) {
       return { 

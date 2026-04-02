@@ -112,7 +112,7 @@ export default function PricingSection() {
                 <Link href={plan.href}>
                   <AnimatedButton
                     className="w-full"
-                    variant={plan.popular ? "default" : "outline"}
+                    variant={plan.popular ? "primary" : "outline"}
                     size="lg"
                   >
                     {plan.cta}

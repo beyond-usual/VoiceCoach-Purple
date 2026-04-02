@@ -1,6 +1,7 @@
 "use client"
 
-import { WavyBackground } from "@aceternity/ui"
+// @ts-ignore - aceternity-ui doesn't have TypeScript declarations
+import { WavyBackground } from "aceternity-ui"
 
 export default function WavyBackgroundComponent() {
   return (

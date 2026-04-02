@@ -10,6 +10,7 @@ import {
   Waves,
 } from "lucide-react";
 import UnifiedSidebar from "../_components/layout/unified-sidebar";
+import { api } from "@/lib/axios-util";
 
 
 
@@ -359,25 +360,25 @@ export default function VoiceOverPage() {
     setResult(null);
     setError(null);
 
-    // TODO: Replace with actual API call
-    // This is a mock implementation for now
     try {
-      // Simulating API call - replace with actual endpoint
-      const mockResponse: PresentationResult = {
-        topic: topic,
-        time_limit_minutes: parseFloat(timeLimit),
-        estimated_word_count: Math.round(parseFloat(timeLimit) * 150), // Approximate words per minute
-        full_voiceover_script: `Welcome to today's presentation on ${topic}. This is a comprehensive exploration of the topic that will take approximately ${timeLimit} minutes. We'll cover key concepts, current trends, and practical applications. Let's begin with an overview of the fundamentals and build up to more advanced concepts. Throughout this presentation, we'll examine real-world examples and case studies that illustrate the importance of this topic. In conclusion, we've explored various aspects of ${topic}, and I hope this presentation has provided valuable insights for your consideration.`,
-        audio_file_url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3", // Mock audio URL
-      };
+      const response = await api.post("/voiceover/create", {
+        topic,
+        timelimit: parseFloat(timeLimit),
+      });
 
-      // Simulate API delay
-      await new Promise(resolve => setTimeout(resolve, 2000));
+      const apiResult = response.data.newVoiceover;
+      const presentationResult: PresentationResult = {
+        topic: apiResult.topic,
+        time_limit_minutes: apiResult.time_limit_minutes,
+        estimated_word_count: Math.round(apiResult.time_limit_minutes * 150),
+        full_voiceover_script: apiResult.full_voiceover_script,
+        audio_file_url: apiResult.audio_file_url,
+      };
       
-      setResult(mockResponse);
+      setResult(presentationResult);
     } catch (err: any) {
       console.error(err);
-      setError(err.message || "Failed to generate presentation.");
+      setError(err.response?.data?.message || err.message || "Failed to generate presentation.");
     } finally {
       setIsLoading(false);
     }

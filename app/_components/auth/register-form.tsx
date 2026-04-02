@@ -8,8 +8,8 @@ import Link from "next/link"
 import { Eye, EyeOff, Check } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
-import axios from "axios"
 import { useRouter } from "next/navigation";
+import { api } from "@/lib/axios-util"
 
 
 
@@ -46,7 +46,7 @@ export default function RegisterForm() {
     setIsLoading(true)
     
     try {
-      const res = await axios.post("https://voicecoachbackend.onrender.com/api/auth/register", {
+      const res = await api.post('/auth/register', {
         username: formData.fullName,
         email: formData.email,
         password: formData.password,
@@ -60,10 +60,12 @@ export default function RegisterForm() {
           router.push("/auth/login");
         }, 1500)
       } else {
-        setError(response.message || "Registration failed");
+        const msg = response.message;
+        setError(typeof msg === "string" ? msg : Array.isArray(msg) ? msg.join(", ") : msg ? JSON.stringify(msg) : "Registration failed");
       }
     } catch (err: any) {
-      setError(err.response?.data?.message || "Server error. Please try again.");
+      const msg = err.response?.data?.message || err.message;
+      setError(typeof msg === "string" ? msg : Array.isArray(msg) ? msg.join(", ") : (typeof msg === "object" && msg !== null) ? JSON.stringify(msg) : "Server error. Please try again.");
     } finally {
       setIsLoading(false);
     }
